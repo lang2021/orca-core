@@ -12,7 +12,7 @@
       "modification": "unchanged",
       "license": "MIT",
       "notice": "licenses/ORCA-MIT.txt",
-      "verified_copy_source": "/Users/marsdrifter/Documents/ChatGPT/bots/Research/Bot-Subsystem-Deep-Study/probes/orca/keyed-serialized-operations.ts"
+      "verified_copy_source": "external-research/Bot-Subsystem-Deep-Study/probes/orca/keyed-serialized-operations.ts"
     },
     {
       "asset": "O-SEMAPHORE",
@@ -23,7 +23,7 @@
       "modification": "unchanged",
       "license": "MIT",
       "notice": "licenses/ORCA-MIT.txt",
-      "verified_copy_source": "/Users/marsdrifter/Documents/ChatGPT/bots/Research/Bot-Subsystem-Deep-Study/probes/orca/priority-semaphore.ts"
+      "verified_copy_source": "external-research/Bot-Subsystem-Deep-Study/probes/orca/priority-semaphore.ts"
     }
   ],
   "notice_sha256": "ff1b611f80580d49f4b97e93a97b24eb050b0671b26b8afe16341fab699112f3",

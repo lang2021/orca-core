@@ -1,6 +1,10 @@
 # Change record
 Official English version
 
+## V0.2.1 — 2026-12-30
+
+Prepare the public GitHub repository: rewrite the English README and Chinese review draft for external users, release project-authored files under MIT while preserving upstream notices, replace local-only references with portable metadata, and add a public source/provenance CI gate. Bot/runtime implementations and the V0.2.0 acceptance baseline are unchanged. Validation: source/provenance and concurrency gates, optional external research hashes, publication review and remote clone verification.
+
 ## V0.2.0 — 2026-12-30
 
 Extract the complete original Orca Bot vertical slice on the independent original orcad host, with 33,247 pinned donor files, full source/lock/process/resource provenance, original native adapters/stores/permissions/orchestration, reproducible build/CI commands and paired English/Chinese acceptance documentation. Preserve donor and production source unchanged; adapt one test-pool routing rule and add a generated CommonJS distribution boundary.

@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {readFile, readdir, stat} from 'node:fs/promises';
 import {dirname, isAbsolute, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const [major, minor] = process.versions.node.split('.').map(Number);
@@ -15,6 +16,8 @@ const provenance = await json('research/provenance.json');
 const pkg = await json('package.json');
 assert.equal(pkg.version, (await read('VERSION')).trim());
 assert.equal(pkg.private, true);
+assert.equal(pkg.license, 'MIT');
+assert((await read('LICENSE')).includes('Permission is hereby granted, free of charge'));
 assert.equal(pkg.type, 'module');
 assert.equal(provenance.files.length, 2, 'Preserve the original concurrency leaves');
 assert.match(provenance.donor_commit, /^[0-9a-f]{40}$/);
@@ -81,6 +84,7 @@ for (const document of documents.filter(name => !name.endsWith('.zh-CN.md'))) {
 }
 for (const document of documents) {
   const text = await read(document);
+  assert(!/\/Users\/|[A-Z]:\\Users\\|~\/My_Digital_Vault|chatgpt\.com\/space\//.test(text), `Nonportable private reference: ${document}`);
   assert.equal((text.match(/^```/gm) ?? []).length % 2, 0, `Unbalanced fence: ${document}`);
   for (const match of text.matchAll(/\[[^\]]*\]\((<[^>]+>|[^)\s]+)\)/g)) {
     const target = decodeURIComponent(match[1].replace(/^<|>$/g, '')).split('#')[0];
@@ -91,10 +95,24 @@ for (const document of documents) {
 const sourceList = await json('research/sources.json');
 assert.equal(sourceList.baseline, provenance.donor_commit);
 assert.equal(sourceList.sources.length, 5);
+for (const source of sourceList.sources) {
+  for (const language of ['en', 'zh']) {
+    assert(!isAbsolute(source[language]) && !source[language].split('/').includes('..'), 'Research references must be relative');
+  }
+}
+for (const path of ['research/provenance.json', 'research/sources.json', 'research/extraction/baseline.json']) {
+  assert(!/\/Users\/|chatgpt\.com\/space\//.test(await read(path)), `Private reference: ${path}`);
+}
+const tracked = execFileSync('git', ['ls-files', '-z'], {cwd: root, encoding: 'utf8', maxBuffer: 32e6}).split('\0').filter(Boolean);
+for (const path of tracked) {
+  assert(!/(^|\/)(?:\.local|node_modules|\.env|\.ssh)(?:\/|$)/.test(path), `Private/build data tracked: ${path}`);
+}
 if (process.argv.includes('--research')) {
+  const researchRoot = process.env.ORCA_RESEARCH_ROOT;
+  assert(researchRoot, 'Optional external research verification requires ORCA_RESEARCH_ROOT; see docs/RESEARCH_INDEX.md');
   for (const source of sourceList.sources) {
     for (const language of ['en', 'zh']) {
-      assert.equal(await hash(source[language]), source[`sha256_${language}`], `Research changed: ${source.id}/${language}`);
+      assert.equal(await hash(resolve(researchRoot, source[language])), source[`sha256_${language}`], `Research changed: ${source.id}/${language}`);
     }
   }
 }

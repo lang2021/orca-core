@@ -6,7 +6,7 @@
   "target_version": "0.2.0",
   "phase": "verified-standalone-baseline",
   "verified_standalone_baseline": true,
-  "plan": "https://chatgpt.com/space/page_e7fc129d673881918f0f1b5069996d78",
+  "plan": "docs/EXTRACTION_PLAN.md",
   "electron": "retain where required",
   "live_accounts": "existing local logins in isolated fresh acceptance sessions; no personal Bot/conversation changes"
 }
