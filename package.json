@@ -1,0 +1,17 @@
+{
+  "name": "orca-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "exports": {
+    "./concurrency": "./src/concurrency/index.ts"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs && node --experimental-strip-types --test tests/concurrency.test.mjs",
+    "check:research": "node scripts/check.mjs --research"
+  }
+}

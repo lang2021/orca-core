@@ -1,0 +1,51 @@
+{
+  "baseline": "2449fc8b384324884618e0e44ce8f85995a8d721",
+  "policy": "References, not duplicated reports. Optional local verification; no network or source-tree scan.",
+  "sources": [
+    {
+      "id": "R01",
+      "title": "ORCA architecture investigation",
+      "title_zh": "ORCA 架构总调查",
+      "en": "/Users/marsdrifter/Downloads/orca-architecture/ORCA_Architecture_Research.en.md",
+      "zh": "/Users/marsdrifter/Downloads/orca-architecture/ORCA_Architecture_Research.md",
+      "sha256_en": "394cd19865a17b600c8fa47287c78350d00d0321a820febe3746d83b456eaaf1",
+      "sha256_zh": "de3567d496d8d3896f3e47ab2958303f628910b504b9371e52405fe79a159123"
+    },
+    {
+      "id": "R02",
+      "title": "Bot collaboration appendix",
+      "title_zh": "Bot 协作附录",
+      "en": "/Users/marsdrifter/Downloads/orca-architecture/appendices/bot-collaboration.en.md",
+      "zh": "/Users/marsdrifter/Downloads/orca-architecture/appendices/bot-collaboration.zh-CN.md",
+      "sha256_en": "3cad6698912c3488e88de977ef7c996e31daa1e7d161ca9e291864927b323e1f",
+      "sha256_zh": "49d27e549a0f629c6f405266dd55cccc80bd9aac493b63e3242880b7b184d8f5"
+    },
+    {
+      "id": "R03",
+      "title": "Harness/context/memory appendix",
+      "title_zh": "执行／上下文／记忆附录",
+      "en": "/Users/marsdrifter/Downloads/orca-architecture/appendices/harness-memory-performance.en.md",
+      "zh": "/Users/marsdrifter/Downloads/orca-architecture/appendices/harness-memory-performance.zh-CN.md",
+      "sha256_en": "f7b5abcd6414663f6809f2bf40b4a9b4e2cc2ae5dd13cf1a2f202d3aca23a599",
+      "sha256_zh": "4cfbe0ff009f1c54835ec29034b0f35ca628e38614b76f948c3fa31a34d78dd3"
+    },
+    {
+      "id": "R04",
+      "title": "Latest ORCA capability evidence",
+      "title_zh": "最新 ORCA 能力证据",
+      "en": "/Users/marsdrifter/Documents/ChatGPT/bots/Research/Bot-Subsystem-Deep-Study/contributions/orca.en.md",
+      "zh": "/Users/marsdrifter/Documents/ChatGPT/bots/Research/Bot-Subsystem-Deep-Study/contributions/orca.zh-CN.md",
+      "sha256_en": "7d1938d4ebd215f5e77f5bc76a6a17d88c202f56620e757ccf4456223de18c27",
+      "sha256_zh": "9d0df1dfb023ffd3a797c1c8e9cee5ab0ee02f79a028bfee60eed8a68e9a220e"
+    },
+    {
+      "id": "R05",
+      "title": "Extraction asset catalogue",
+      "title_zh": "源码提取资产清单",
+      "en": "/Users/marsdrifter/Documents/ChatGPT/bots/Research/Bot-Subsystem-Deep-Study/03-Asset-Catalog.en.md",
+      "zh": "/Users/marsdrifter/Documents/ChatGPT/bots/Research/Bot-Subsystem-Deep-Study/03-Asset-Catalog.zh-CN.md",
+      "sha256_en": "17e945d452111e6464e8f0d9cefa23741fc26908962dd36c166c4f19ce74782c",
+      "sha256_zh": "f97100f5363ab4eaaaacfd1b1c4f6d49dee86e4be7cef487df2abac3f5313c3a"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "C01",
+    "name": "Keyed operation serialization",
+    "name_zh": "按键操作串行",
+    "status": "verified-leaf",
+    "entry": "src/concurrency/keyed-serialized-operations.ts",
+    "verification": "Same-key order, cross-key progress, failure isolation and stable-tail drain",
+    "verification_zh": "同 key 顺序、跨 key 前进、错误隔离及稳定尾 drain"
+  },
+  {
+    "id": "C02",
+    "name": "Priority semaphore",
+    "name_zh": "优先级信号量",
+    "status": "verified-leaf",
+    "entry": "src/concurrency/priority-semaphore.ts",
+    "verification": "Dynamic priority, idempotent release and abort removal",
+    "verification_zh": "动态优先级、重复释放幂等及取消移除"
+  },
+  {
+    "id": "C03",
+    "name": "Native runtime binding",
+    "name_zh": "原生运行时绑定",
+    "status": "planned",
+    "entry": "none",
+    "verification": "Acquire/resume, submit, observe, cancel, loss/unknown and protocol fixtures",
+    "verification_zh": "获取／恢复、提交、观察、取消、丢失／未知和协议样例"
+  },
+  {
+    "id": "C04",
+    "name": "Task and attempt authority",
+    "name_zh": "任务及尝试权威",
+    "status": "planned",
+    "entry": "none",
+    "verification": "Transactional claim, duplicate result, stale report and restart fixtures",
+    "verification_zh": "事务认领、重复结果、旧报告及重启样例"
+  },
+  {
+    "id": "C05",
+    "name": "Durable mail and receipts",
+    "name_zh": "持久邮件及回执",
+    "status": "planned",
+    "entry": "none",
+    "verification": "Durable intent, correlated receipt, lost ACK and post-commit redrive",
+    "verification_zh": "持久意图、关联回执、ACK 丢失及提交后重投"
+  },
+  {
+    "id": "C06",
+    "name": "Versioned context delivery",
+    "name_zh": "版本化上下文投递",
+    "status": "planned",
+    "entry": "none",
+    "verification": "Revision/held/recorded distinction, compaction and resume reconciliation",
+    "verification_zh": "版本／持有／记录区分，压缩和恢复对账"
+  },
+  {
+    "id": "C07",
+    "name": "Bot identity and scope",
+    "name_zh": "Bot 身份及范围",
+    "status": "planned",
+    "entry": "none",
+    "verification": "Identity/home/session separation, permission and creation compensation",
+    "verification_zh": "身份／Home／会话分离、权限和创建补偿"
+  },
+  {
+    "id": "C08",
+    "name": "Memory, skills and team services",
+    "name_zh": "记忆、技能及团队服务",
+    "status": "deferred",
+    "entry": "none",
+    "verification": "Adopt only after core flow; preserve writer ownership, budgets and review",
+    "verification_zh": "核心流程后再采用，保留写入权威、预算及审核"
+  }
+]
