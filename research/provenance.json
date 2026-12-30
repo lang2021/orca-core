@@ -1,0 +1,31 @@
+{
+  "donor": "ORCA",
+  "donor_version": "1.4.214",
+  "donor_commit": "2449fc8b384324884618e0e44ce8f85995a8d721",
+  "files": [
+    {
+      "asset": "O-SERIAL",
+      "path": "src/concurrency/keyed-serialized-operations.ts",
+      "donor_path": "src/shared/concurrency/keyed-serialized-operations.ts",
+      "donor_commit": "2449fc8b384324884618e0e44ce8f85995a8d721",
+      "sha256": "f89aea46ad614ce5f0abd535f7c8dcd2f3d9667fc80d5ec7b44fd111612f7e4a",
+      "modification": "unchanged",
+      "license": "MIT",
+      "notice": "licenses/ORCA-MIT.txt",
+      "verified_copy_source": "/Users/marsdrifter/Documents/ChatGPT/bots/Research/Bot-Subsystem-Deep-Study/probes/orca/keyed-serialized-operations.ts"
+    },
+    {
+      "asset": "O-SEMAPHORE",
+      "path": "src/concurrency/priority-semaphore.ts",
+      "donor_path": "src/shared/concurrency/priority-semaphore.ts",
+      "donor_commit": "2449fc8b384324884618e0e44ce8f85995a8d721",
+      "sha256": "805f7e68811792c7a96155eb5f15b51a265127d589283072bf20ee4bd9606e34",
+      "modification": "unchanged",
+      "license": "MIT",
+      "notice": "licenses/ORCA-MIT.txt",
+      "verified_copy_source": "/Users/marsdrifter/Documents/ChatGPT/bots/Research/Bot-Subsystem-Deep-Study/probes/orca/priority-semaphore.ts"
+    }
+  ],
+  "notice_sha256": "ff1b611f80580d49f4b97e93a97b24eb050b0671b26b8afe16341fab699112f3",
+  "scope": "Only two unchanged leaf files imported from previously verified local probe copies. No native runtime or full orchestrator imported."
+}
