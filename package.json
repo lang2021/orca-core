@@ -1,6 +1,6 @@
 {
   "name": "orca-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "license": "UNLICENSED",
@@ -12,6 +12,15 @@
   },
   "scripts": {
     "check": "node scripts/check.mjs && node --experimental-strip-types --test tests/concurrency.test.mjs",
-    "check:research": "node scripts/check.mjs --research"
+    "check:research": "node scripts/check.mjs --research",
+    "setup": "node scripts/engine-command.mjs setup",
+    "build": "node scripts/engine-command.mjs build",
+    "typecheck": "node scripts/engine-command.mjs typecheck",
+    "test:subsystem": "node scripts/test-subsystem.mjs",
+    "test:runtime": "node scripts/engine-command.mjs smoke",
+    "test:native-lock": "node scripts/engine-command.mjs native-lock",
+    "accept:live": "node scripts/acceptance-bots.mjs && node scripts/acceptance-orchestration.mjs && node scripts/verify-relocated.mjs",
+    "start": "node scripts/engine-command.mjs start",
+    "cli": "node scripts/engine-command.mjs cli"
   }
 }

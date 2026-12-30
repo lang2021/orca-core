@@ -1,0 +1,12 @@
+{
+  "donor": "ORCA",
+  "version": "1.4.214",
+  "commit": "2449fc8b384324884618e0e44ce8f85995a8d721",
+  "status_before": "clean",
+  "target_version": "0.2.0",
+  "phase": "verified-standalone-baseline",
+  "verified_standalone_baseline": true,
+  "plan": "https://chatgpt.com/space/page_e7fc129d673881918f0f1b5069996d78",
+  "electron": "retain where required",
+  "live_accounts": "existing local logins in isolated fresh acceptance sessions; no personal Bot/conversation changes"
+}

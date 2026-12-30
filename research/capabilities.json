@@ -1,74 +1,200 @@
 [
   {
     "id": "C01",
-    "name": "Keyed operation serialization",
-    "name_zh": "按键操作串行",
+    "name": "Keyed serialization",
+    "name_zh": "按键串行",
     "status": "verified-leaf",
     "entry": "src/concurrency/keyed-serialized-operations.ts",
-    "verification": "Same-key order, cross-key progress, failure isolation and stable-tail drain",
-    "verification_zh": "同 key 顺序、跨 key 前进、错误隔离及稳定尾 drain"
+    "verification": "Concurrency fixtures",
+    "verification_zh": "并发行为样例"
   },
   {
     "id": "C02",
-    "name": "Priority semaphore",
-    "name_zh": "优先级信号量",
+    "name": "Priority admission",
+    "name_zh": "优先级准入",
     "status": "verified-leaf",
     "entry": "src/concurrency/priority-semaphore.ts",
-    "verification": "Dynamic priority, idempotent release and abort removal",
-    "verification_zh": "动态优先级、重复释放幂等及取消移除"
+    "verification": "Concurrency fixtures",
+    "verification_zh": "并发行为样例"
   },
   {
     "id": "C03",
-    "name": "Native runtime binding",
-    "name_zh": "原生运行时绑定",
-    "status": "planned",
-    "entry": "none",
-    "verification": "Acquire/resume, submit, observe, cancel, loss/unknown and protocol fixtures",
-    "verification_zh": "获取／恢复、提交、观察、取消、丢失／未知和协议样例"
+    "name": "Bot identity, configuration and Home",
+    "name_zh": "Bot 身份、配置与 Home",
+    "status": "live-and-regression",
+    "entry": "engine/src/main/bots",
+    "verification": "Live creation, original scaffold, list after restart",
+    "verification_zh": "真实创建、原脚手架、重启后列表"
   },
   {
     "id": "C04",
-    "name": "Task and attempt authority",
-    "name_zh": "任务及尝试权威",
-    "status": "planned",
-    "entry": "none",
-    "verification": "Transactional claim, duplicate result, stale report and restart fixtures",
-    "verification_zh": "事务认领、重复结果、旧报告及重启样例"
+    "name": "Persona and dynamic instructions",
+    "name_zh": "人格与动态指令",
+    "status": "live-and-regression",
+    "entry": "engine/src/main/bots/soul-memory",
+    "verification": "Persona tag plus memory/skill/tool round trip; original regressions",
+    "verification_zh": "人格标签、记忆/技能/工具实测及原回归"
   },
   {
     "id": "C05",
-    "name": "Durable mail and receipts",
-    "name_zh": "持久邮件及回执",
-    "status": "planned",
-    "entry": "none",
-    "verification": "Durable intent, correlated receipt, lost ACK and post-commit redrive",
-    "verification_zh": "持久意图、关联回执、ACK 丢失及提交后重投"
+    "name": "Workspace/context separation",
+    "name_zh": "工作区与上下文分离",
+    "status": "live-and-regression",
+    "entry": "engine/src/main/bots/workspaces",
+    "verification": "Independent Bot homes and memory tags; folder is not an OS sandbox",
+    "verification_zh": "独立 Home 和记忆标签；不是 OS 沙箱"
   },
   {
     "id": "C06",
-    "name": "Versioned context delivery",
-    "name_zh": "版本化上下文投递",
-    "status": "planned",
-    "entry": "none",
-    "verification": "Revision/held/recorded distinction, compaction and resume reconciliation",
-    "verification_zh": "版本／持有／记录区分，压缩和恢复对账"
+    "name": "Native session binding and continuation",
+    "name_zh": "原生会话绑定与续聊",
+    "status": "live-and-regression",
+    "entry": "engine/src/main/runtime/agent-session",
+    "verification": "Codex and Pi fresh sessions, restart, prior nonce continuation",
+    "verification_zh": "Codex/Pi 新会话、重启、前轮随机值续聊"
   },
   {
     "id": "C07",
-    "name": "Bot identity and scope",
-    "name_zh": "Bot 身份及范围",
-    "status": "planned",
-    "entry": "none",
-    "verification": "Identity/home/session separation, permission and creation compensation",
-    "verification_zh": "身份／Home／会话分离、权限和创建补偿"
+    "name": "Agent models, tools and adapters",
+    "name_zh": "模型、工具与适配器",
+    "status": "live-and-regression",
+    "entry": "engine/src/main/native-chat",
+    "verification": "Real Codex/Pi file tools; other adapters retained, not live-qualified",
+    "verification_zh": "Codex/Pi 真实文件工具；其他适配器保留但未实机验收"
   },
   {
     "id": "C08",
-    "name": "Memory, skills and team services",
-    "name_zh": "记忆、技能及团队服务",
-    "status": "deferred",
-    "entry": "none",
-    "verification": "Adopt only after core flow; preserve writer ownership, budgets and review",
-    "verification_zh": "核心流程后再采用，保留写入权威、预算及审核"
+    "name": "Tool permissions and caller authority",
+    "name_zh": "工具权限与调用者授权",
+    "status": "live-and-regression",
+    "entry": "engine/src/main/runtime/rpc/methods/bots/access",
+    "verification": "CLI Bot creation refused; original paired owner succeeds; original tests",
+    "verification_zh": "CLI 创建被拒、原配对所有者成功及原测试"
+  },
+  {
+    "id": "C09",
+    "name": "Context generations, compaction and caches",
+    "name_zh": "上下文代际、压缩和缓存",
+    "status": "regression",
+    "entry": "engine/src/main/native-chat",
+    "verification": "Original native-chat regressions; no token/performance claim",
+    "verification_zh": "原 native-chat 回归；不作 Token/性能结论"
+  },
+  {
+    "id": "C10",
+    "name": "Long-term memory and history",
+    "name_zh": "长期记忆与历史",
+    "status": "live-and-regression",
+    "entry": "engine/src/main/bots/soul-memory",
+    "verification": "RPC memory edit/history, actual model read, persistence and history regressions",
+    "verification_zh": "RPC 修改/历史、模型读取、持久化及历史回归"
+  },
+  {
+    "id": "C11",
+    "name": "Skills discovery and synchronization",
+    "name_zh": "技能发现与同步",
+    "status": "live-and-regression",
+    "entry": "engine/src/main/bots/skills",
+    "verification": "Own skill scan/consumption and original copy-recovery regressions",
+    "verification_zh": "自有技能扫描/使用及原复制恢复回归"
+  },
+  {
+    "id": "C12",
+    "name": "Task/Dispatch/Worker delegation",
+    "name_zh": "任务/派发/Worker 委派",
+    "status": "live-and-regression",
+    "entry": "engine/src/main/runtime/orchestration",
+    "verification": "Actual Codex worker; separate completed task/dispatch, succeeded/settled worker",
+    "verification_zh": "真实 Codex Worker；独立 Task/Dispatch 完成、Worker 成功结算"
+  },
+  {
+    "id": "C13",
+    "name": "Mail routing, result reporting and wake",
+    "name_zh": "邮件路由、结果报告与唤醒",
+    "status": "live-and-regression",
+    "entry": "engine/src/main/runtime/orchestration",
+    "verification": "Delivered worker_done, durable receipts and coordinator auto-wake",
+    "verification_zh": "worker_done 送达、持久回执、协调者自动唤醒"
+  },
+  {
+    "id": "C14",
+    "name": "Concurrency, queues and races",
+    "name_zh": "并发、队列与竞态",
+    "status": "regression",
+    "entry": "engine/src/main/runtime/orchestration",
+    "verification": "Original task/dispatch race/invariant and session tests; no load benchmark",
+    "verification_zh": "原 Task/Dispatch 竞态/不变量及会话测试；未压测"
+  },
+  {
+    "id": "C15",
+    "name": "Group rooms and multi-Bot replies",
+    "name_zh": "Group 房间与多 Bot 回复",
+    "status": "live-and-regression",
+    "entry": "engine/src/main/bots/groups",
+    "verification": "Explicit all-mode two-member native turns and results after restart",
+    "verification_zh": "明确 all 模式、双成员原生回合、重启后结果"
+  },
+  {
+    "id": "C16",
+    "name": "Turn completion and automatic continuation",
+    "name_zh": "回合完成与自动续跑",
+    "status": "live-and-regression",
+    "entry": "engine/src/main/runtime/agent-session",
+    "verification": "agent.wait done/success and real worker mail wake; original regressions",
+    "verification_zh": "agent.wait 完成/成功、真实 Worker 邮件唤醒及原回归"
+  },
+  {
+    "id": "C17",
+    "name": "Persistence and restart recovery",
+    "name_zh": "持久化与重启恢复",
+    "status": "live-and-regression",
+    "entry": "engine/src/main/persistence",
+    "verification": "Original terminal/runtime smoke; real Bot/session/group/task state after restart",
+    "verification_zh": "原终端/运行 smoke；真实 Bot/会话/群组/任务重启状态"
+  },
+  {
+    "id": "C18",
+    "name": "Unknown, cancellation and failure state",
+    "name_zh": "不确定、取消与失败状态",
+    "status": "regression",
+    "entry": "engine/src/main/runtime/orchestration",
+    "verification": "Original fault/race tests; live interrupted native tail preserves settled Task",
+    "verification_zh": "原故障/竞态测试；原生尾回复中断不撤销已结算 Task"
+  },
+  {
+    "id": "C19",
+    "name": "Logs and diagnostics",
+    "name_zh": "日志与诊断",
+    "status": "live-and-regression",
+    "entry": "engine/src/main/native-chat/agent-session-journal",
+    "verification": "Original journal/RPC receipts and private host logs; sanitized report",
+    "verification_zh": "原日志/RPC 回执和私有宿主日志；交付去凭据记录"
+  },
+  {
+    "id": "C20",
+    "name": "Schedules, autonomous behaviors and learning",
+    "name_zh": "定时、自主行为与学习",
+    "status": "retained-not-live-qualified",
+    "entry": "engine/src/main/bots",
+    "verification": "Original implementations retained; background learning/tidy/provider costs not measured",
+    "verification_zh": "原实现保留；后台学习/整理/Provider 成本未测"
+  },
+  {
+    "id": "C21",
+    "name": "Remote/federated/team/connector integration",
+    "name_zh": "远程、联邦、团队与连接器集成",
+    "status": "retained-not-live-qualified",
+    "entry": "engine/src/main/runtime",
+    "verification": "Original infrastructure retained; external peers/services/accounts required",
+    "verification_zh": "原设施保留；需要外部节点/服务/账号"
+  },
+  {
+    "id": "C22",
+    "name": "Standalone build, host and native distribution",
+    "name_zh": "独立构建、宿主和原生产物",
+    "status": "live-and-regression",
+    "entry": "engine/src/main/orcad",
+    "verification": "Original build/typechecks, real PTY, relocated real Bot and restart",
+    "verification_zh": "原构建/类型检查、真实 PTY、迁移产物真实 Bot 与重启"
   }
 ]

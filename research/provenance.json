@@ -27,5 +27,6 @@
     }
   ],
   "notice_sha256": "ff1b611f80580d49f4b97e93a97b24eb050b0671b26b8afe16341fab699112f3",
-  "scope": "Only two unchanged leaf files imported from previously verified local probe copies. No native runtime or full orchestrator imported."
+  "scope": "Original concurrency leaves plus complete Bot vertical slice on the original orcad host; per-file imports are in research/extraction/imported-files.json.",
+  "engine_manifest": "research/extraction/imported-files.json"
 }

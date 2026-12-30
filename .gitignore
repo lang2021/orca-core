@@ -2,3 +2,6 @@ node_modules/
 .local/
 .DS_Store
 coverage/
+engine/.cache/
+engine/out/
+engine/dist/

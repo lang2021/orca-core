@@ -1,29 +1,45 @@
-# ORCA Core
-Official English version · V0.1.0
+# ORCA Core — standalone Bot slice
+Official English version · V0.2.0
 
-An independent local project for extracting ORCA's reusable Bot/session/orchestration capabilities. The initial donor is ORCA 1.4.214 at `2449fc8b384324884618e0e44ce8f85995a8d721`.
+A separate extraction of Orca's complete Bot vertical slice on its original `orcad` host. Donor: Orca 1.4.214, commit `2449fc8b384324884618e0e44ce8f85995a8d721`. The donor is unchanged. No ALMA/OpenBot implementations were added.
 
-The first delivery is a project foundation and two unchanged concurrency leaves, not a complete Bot platform. Codex/Pi adapters, durable task/attempt state, mail, context receipts and recovery are planned extraction boundaries. Their standalone feasibility is unproved.
+## 1. Run and verify
 
-## 1. Start here
+Prerequisites: macOS arm64 for this verified baseline, Node 24, Corepack, the original native build toolchain, and network access for pinned packages/runtimes. The original package pins pnpm 12.18.0 and Bun 1.5.0. Runtime and Node-pool tests use the original packaged Node 24.22.3. Other operating systems retain their source branches but have not been qualified.
 
-- [Architecture and ownership](docs/ARCHITECTURE.md)
-- [Capability map and actual status](docs/FEATURE_MAP.md)
-- [Extraction sequence and decision gates](docs/EXTRACTION_PLAN.md)
-- [Existing research index](docs/RESEARCH_INDEX.md)
-- [Lessons](docs/LESSONS.md), [project protocol](AGENTS.md), [change record](CHANGELOG.md)
-- [Copied-source provenance](research/provenance.json), [third-party notices](THIRD_PARTY_NOTICES.md)
+```sh
+npm run setup
+npm run build
+npm run check
+npm run typecheck
+npm run test:subsystem
+npm run test:runtime
+# Uses existing Agent accounts, creates fresh test-owned profiles and sessions:
+npm run accept:live
+# Long-running host; stop with Ctrl-C:
+npm start
+# In a second terminal:
+npm run cli -- status --json
+```
 
-## 2. Verify
+The runtime profile defaults to `.local/runtime`. `ORCA_SLICE_USER_DATA` selects another explicit profile. No test reads or edits personal Bot conversations. Agent logins and provider-native session files remain external runtime prerequisites, as in Orca. Live tests invoke paid/authenticated model services and are kept outside unattended CI.
 
-Requires Node.js 24.15 or later and npm; no dependency installation or provider account is needed. Run `npm run check` or `sh ci/check.sh`. It checks source provenance, local document structure and semantic concurrency fixtures. `npm run check:research` additionally verifies local report hashes and requires the original research paths. Native TypeScript stripping does not type-check; broader type/build checks belong to a future selected runtime boundary.
+`npm run setup` installs original frozen dependencies with lifecycle scripts disabled, then runs the original Bun/esbuild rebuilds. `npm run build` uses the original workspace, mobile postinstall/web build and orcad packaging entry points. It adds only a generated `package.json` CommonJS boundary to the distribution. `sh ci/check.sh` combines provenance, build, Node/CLI typechecks, subsystem tests and the original real terminal/runtime smoke. Run setup before the gate on a fresh checkout.
 
-## 3. Current code
+## 2. What is here
 
-`src/concurrency/index.ts` exports the copied keyed-operation/drain functions and PrioritySemaphore. Fixtures cover key ordering, cross-key progress, failure isolation, stable-tail drain, dynamic priority, idempotent release and abort removal. No database or native Agent execution exists yet. See the feature map before assuming a capability works.
+`engine/` retains 33,247 donor files: Bot identity/home/persona/memory/skills, native Agent adapters and journals, task/dispatch/worker orchestration, mail, groups, authority/permissions, persistence, lifecycle and their host/build dependencies. The source graph has 25,159 members, zero unresolved literal imports, 33 registered child entry points, and an explicit dynamic/resource inventory. This is a conservative vertical slice on the original host, not a minimized library.
 
-## 4. Locations and licensing
+No Bot implementation or Agent loop was rewritten. Orca's original model/tool ownership, unknown-outcome semantics, permission gates, worker result settlement and automatic wake behavior remain intact. The legacy independent concurrency leaves are still present and tested.
 
-Canonical project: `/Users/marsdrifter/My_Digital_Vault/Nexus/10_Active/orca-core`. Bootstrap worktree: `/Users/marsdrifter/My_Digital_Vault/Nexus/30_Workbench/orca-core-bootstrap`. Local Git only; donor unchanged. The initial chat recorded `/Users/marsdrifter/Documents/ChatGPT/bots`, so bootstrap commands use explicit worktree paths. An attached worktree does not imply that default cwd changed.
+## 3. Evidence and limitations
 
-Project-authored material remains private (`UNLICENSED`); no project distribution license is selected. The two imported ORCA files retain the upstream MIT notice in `licenses/ORCA-MIT.txt`. ALMA/OpenBot code is not imported.
+Read the [delivery report](docs/STANDALONE_BASELINE.md), [feature map](docs/FEATURE_MAP.md), [architecture](docs/ARCHITECTURE.md) and [verification record](research/extraction/verification.json). [Imported-file provenance](research/extraction/imported-files.json), [source graph](research/extraction/source-closure.json), [runtime/resource inventory](research/extraction/runtime-closure.json), and [complete original lock graphs](research/extraction/dependency-lock-closure.json) make the boundary reviewable.
+
+Verified: original build, Node/CLI typechecks, 487 test files (2,633 passing, 17 skipped), real terminal I/O, real Codex and Pi Bot turns, persona/memory/skill consumption, completion receipts, restart continuation, two-member Group routing/results, actual delegated worker settlement/report/wake, and relocated native execution. This does not certify every provider, SaaS connector, remote peer, OS or desktop-only integration. Their code is retained; prerequisites and unverified paths are documented.
+
+## 4. Project and licensing
+
+Canonical local repository: `~/My_Digital_Vault/Nexus/10_Active/orca-core`. Implementation worktree: `~/My_Digital_Vault/Nexus/30_Workbench/orca-core-bot-slice`. Use explicit paths if this chat still records `~/Documents/ChatGPT/bots` as cwd. No remote publishing is authorized.
+
+Project-authored files remain private (`UNLICENSED`). Imported Orca code keeps its [MIT notice](licenses/ORCA-MIT.txt) and `engine/LICENSE`; vendored and third-party dependencies retain their own notices. See [third-party notices](THIRD_PARTY_NOTICES.md). Further reduction and optimization are outside this milestone.
