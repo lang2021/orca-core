@@ -15,10 +15,10 @@ I：本轮保真优先的可交付边界是原 orcad 运行时及其构建/资�
 
 | 项目 | 记录 |
 |---|---|
-| 来源 | 本地 `10_Active/orca`，Orca 1.4.214 |
+| 来源 | 原本地 Orca 源码仓库，Orca 1.4.214 |
 | 提交 | `2449fc8b384324884618e0e44ce8f85995a8d721` |
 | 原工作树 | 提取前后均干净 |
-| 新项目 | 本地 `10_Active/orca-core`；开发树 `30_Workbench/orca-core-bot-slice` |
+| 新项目 | 独立 `orca-core` 仓库及隔离提取工作树 |
 | 项目里程碑 | V0.2.0；保留 V0.1.0 两个并发叶模块 |
 | 许可证据 | 原 MIT、版权 2026 Lovecast Inc.；保留内嵌及依赖各自声明 |
 | 技术栈 | 原 TypeScript/Node/Bun/pnpm/原生模块、原 SQLite 与 Provider 适配器 |

@@ -15,10 +15,10 @@ I: the appropriate fidelity-first boundary for this iteration is the original or
 
 | Item | Recorded baseline |
 |---|---|
-| Donor | local `10_Active/orca`, Orca 1.4.214 |
+| Donor | the original local Orca checkout, Orca 1.4.214 |
 | Commit | `2449fc8b384324884618e0e44ce8f85995a8d721` |
 | Donor worktree | clean before and after extraction |
-| New project | local `10_Active/orca-core`; development in `30_Workbench/orca-core-bot-slice` |
+| New project | the independent `orca-core` repository and an isolated extraction worktree |
 | Project milestone | V0.2.0; V0.1.0's two concurrency leaves remain |
 | License evidence | original MIT copyright 2026 Lovecast Inc.; original vendored/dependency notices retained |
 | Stack | original TypeScript/Node/Bun/pnpm/native modules, original SQLite and provider adapters |
