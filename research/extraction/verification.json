@@ -1,0 +1,290 @@
+{
+  "version": "0.2.0",
+  "date": "2026-12-30",
+  "platform": "darwin/arm64",
+  "donor_commit": "2449fc8b384324884618e0e44ce8f85995a8d721",
+  "imported_inventory_sha256": "0ab1ebd2b5a3ad85fc6aa69383f0e7552a22e5d4b832b6e9515034aaf00b843b",
+  "runtime_closure_sha256": "b1416d94e5faef682ccc71740354c118cc648e7a4c5cea4afa4b524e961c171e",
+  "source_graph_sha256": "d68051e6865e9ae9b5b7aea9cd90b702a30875bc137da101b8843a380d241a75",
+  "original_runtime_version": "0.1.0+756228e9118e",
+  "toolchain": {
+    "node_runtime": "24.22.3",
+    "pnpm": "12.18.0",
+    "bun": "1.5.0",
+    "codex_cli": "0.180.0",
+    "pi_cli": "1.12.0"
+  },
+  "build": {
+    "command": "npm run build",
+    "result": "PASS",
+    "production_test_seams": "clean",
+    "production_modules": 16850,
+    "electron_imports": 0,
+    "node_sqlite_imports_in_server_bundle": 0,
+    "mobile_assets": 238,
+    "mobile_asset_bytes": 19342559
+  },
+  "setup": {
+    "command": "npm run setup",
+    "result": "PASS"
+  },
+  "typecheck": {
+    "command": "npm run typecheck",
+    "result": "PASS",
+    "node_files": 25625,
+    "cli_files": 6962
+  },
+  "subsystem": {
+    "command": "npm run test:subsystem",
+    "selected_files": 487,
+    "executed_files": 487,
+    "total": 2650,
+    "passed": 2633,
+    "failed": 0,
+    "skipped": 17,
+    "skipped_tests": [
+      {
+        "file": "src/main/native-chat/agent-session-wire/host/testing/structured-agent-session-kept-at-open.test.ts",
+        "name": "concurrent asks for one kept agent never lose the spawn token it carries",
+        "status": "skipped"
+      },
+      {
+        "file": "src/main/native-chat/agent-session-journal/legacy-retirement/journal-legacy-file-lock.test.ts",
+        "name": "excludes a real SQLite process without altering source bytes, then releases on EOF",
+        "status": "skipped"
+      },
+      {
+        "file": "src/main/native-chat/checkpoints/git-checkpoint-safety.test.ts",
+        "name": "git-checkpoint safety invariants (STA-23197, STA-23199, STA-23200) STA-23280: case-variant .GitAttributes beside live .gitattributes on case-sensitive FS does not clobber live LFS rules",
+        "status": "skipped"
+      },
+      {
+        "file": "src/main/native-chat/checkpoints/git-checkpoint-distro-links.test.ts",
+        "name": "many Linux links handles long targets after short ones within the limit of BusyBox xargs",
+        "status": "skipped"
+      },
+      {
+        "file": "src/main/native-chat/checkpoints/git-checkpoint-distro-links.test.ts",
+        "name": "many Linux links loses no link when the removal goes on after its wsl.exe ended",
+        "status": "skipped"
+      },
+      {
+        "file": "src/main/native-chat/checkpoints/git-checkpoint-distro-links.test.ts",
+        "name": "many Linux links stops by itself at the deadline",
+        "status": "skipped"
+      },
+      {
+        "file": "src/main/native-chat/checkpoints/git-checkpoint-distro-links.test.ts",
+        "name": "many Linux links removes nothing when it starts after the rollback did",
+        "status": "skipped"
+      },
+      {
+        "file": "src/main/native-chat/checkpoints/rewind-checkpoint-distro-links.test.ts",
+        "name": "Linux links that the agent or the user made removes what the agent linked and keeps an older link of the user",
+        "status": "skipped"
+      },
+      {
+        "file": "src/main/native-chat/checkpoints/rewind-checkpoint-distro-links.test.ts",
+        "name": "Linux links that the agent or the user made leaves no backup behind after it moved a folder with links away",
+        "status": "skipped"
+      },
+      {
+        "file": "src/main/native-chat/checkpoints/rewind-checkpoint-distro-links.test.ts",
+        "name": "Linux links that the agent or the user made puts links and a file in place of a link back when the rewind fails",
+        "status": "skipped"
+      },
+      {
+        "file": "src/main/native-chat/checkpoints/rewind-checkpoint-distro-links.test.ts",
+        "name": "Linux links that the agent or the user made changes nothing when the distro stops after 0 calls",
+        "status": "skipped"
+      },
+      {
+        "file": "src/main/native-chat/checkpoints/rewind-checkpoint-distro-links.test.ts",
+        "name": "Linux links that the agent or the user made changes nothing when the distro stops after 1 calls",
+        "status": "skipped"
+      },
+      {
+        "file": "src/main/native-chat/checkpoints/rewind-checkpoint-distro-links.test.ts",
+        "name": "Linux links that the agent or the user made changes nothing when the distro stops after 2 calls",
+        "status": "skipped"
+      },
+      {
+        "file": "src/main/native-chat/checkpoints/rewind-checkpoint-distro-links.test.ts",
+        "name": "Linux links that the agent or the user made keeps the backup and says so when the removal times out",
+        "status": "skipped"
+      },
+      {
+        "file": "src/main/native-chat/checkpoints/rewind-checkpoint-distro-links.test.ts",
+        "name": "Linux links that the agent or the user made keeps the backup and says so when the removal may go on",
+        "status": "skipped"
+      },
+      {
+        "file": "src/main/native-chat/checkpoints/rewind-checkpoint-distro-links.test.ts",
+        "name": "Linux links that the agent or the user made only touches the recorded link, in a folder that is not a link",
+        "status": "skipped"
+      },
+      {
+        "file": "src/main/bots/shared-with-me/shared-bot-hosts.test.ts",
+        "name": "a held message and a cloud read that cross keeps a message held while a read was out until a read lists it, then drops it once one doesn’t",
+        "status": "skipped"
+      }
+    ],
+    "raw_private_log_sha256": "9584e4321d51d36ce6de33292f17983f083fd0a66985e2934136cac78a6c0572"
+  },
+  "native_lock": {
+    "command": "npm run test:native-lock",
+    "result": "PASS",
+    "passed": 1,
+    "failed": 0,
+    "supplements_one_opt_in_skip_in_main_suite": true
+  },
+  "runtime_smoke": {
+    "command": "npm run test:runtime",
+    "result": "PASS",
+    "checks": [
+      "independent original host",
+      "original pairing/RPC",
+      "actual PTY nonce output",
+      "execution-host CLI round trip",
+      "shutdown and cleanup"
+    ]
+  },
+  "live_bots": {
+    "command": "node scripts/acceptance-bots.mjs",
+    "success": true,
+    "cases": [
+      {
+        "name": "codex: identity and original home scaffolding",
+        "status": "passed",
+        "botId": "9976737f-1d4c-4318-b1a6-b5b0382537f8"
+      },
+      {
+        "name": "codex: memory journal and skill discovery",
+        "status": "passed",
+        "historyRows": 1
+      },
+      {
+        "name": "codex: real model, persona, memory, skill, tool and completion receipt",
+        "status": "passed",
+        "botId": "9976737f-1d4c-4318-b1a6-b5b0382537f8",
+        "sessionId": "ec213f8e-51f7-414d-a2c9-7b1a76432717",
+        "receipt": "f5a49408-ae24-4d9e-b49b-062b1e145e8d",
+        "completedTools": 1
+      },
+      {
+        "name": "pi: identity and original home scaffolding",
+        "status": "passed",
+        "botId": "e1ad39d5-9ab2-4eac-bf64-2974e5721076"
+      },
+      {
+        "name": "pi: memory journal and skill discovery",
+        "status": "passed",
+        "historyRows": 1
+      },
+      {
+        "name": "pi: real model, persona, memory, skill, tool and completion receipt",
+        "status": "passed",
+        "botId": "e1ad39d5-9ab2-4eac-bf64-2974e5721076",
+        "sessionId": "8a27e7e4-a975-43ad-b783-42862e3885bc",
+        "receipt": "f7899e2f-ec8b-48ad-8fdd-1072b3f7fcb7",
+        "completedTools": 5
+      },
+      {
+        "name": "Bot memory and workspace isolation",
+        "status": "passed"
+      },
+      {
+        "name": "codex: persisted identity, history and native-session continuation",
+        "status": "passed",
+        "sessionId": "ec213f8e-51f7-414d-a2c9-7b1a76432717",
+        "historyRows": 1
+      },
+      {
+        "name": "pi: persisted identity, history and native-session continuation",
+        "status": "passed",
+        "sessionId": "8a27e7e4-a975-43ad-b783-42862e3885bc",
+        "historyRows": 1
+      }
+    ],
+    "continuation_assertion": "Actual assistant reply following the continuation user request contains the original file nonce; verified in persisted native history, not an aggregate historical match."
+  },
+  "live_orchestration": {
+    "command": "node scripts/acceptance-orchestration.mjs",
+    "success": true,
+    "cases": [
+      {
+        "name": "Group all-mode routing, two native member turns and persisted results",
+        "status": "passed",
+        "groupId": "d87f754c-7015-42ea-8102-d2de1393fe89"
+      },
+      {
+        "name": "Coordinator returned fresh worker file result",
+        "status": "passed",
+        "sessionId": "ec213f8e-51f7-414d-a2c9-7b1a76432717"
+      },
+      {
+        "name": "Group results survive host restart",
+        "status": "passed"
+      },
+      {
+        "name": "Real worker read-tool journal, settled Task/Dispatch/Worker, delivered worker_done and durable receipts",
+        "status": "passed"
+      }
+    ],
+    "db_evidence": {
+      "taskId": "task_9a73d338af40",
+      "dispatchId": "ctx_161aab6476c1",
+      "workerSessionId": "2a31ab70-7d4f-48bb-b96f-3dcc57bb3575",
+      "task": "completed",
+      "dispatch": "completed",
+      "worker": "succeeded",
+      "stage": "settled",
+      "reportDelivered": true,
+      "mutationReceipts": 7,
+      "workerSettings": {
+        "runtime": {
+          "source": "admitted",
+          "model": "gpt-6.1-sol",
+          "effort": "medium"
+        }
+      }
+    },
+    "native_tail_observation": "Worker task settled through worker_done independently of a native response tail interrupted before restart. No automatic resend was observed."
+  },
+  "relocated": {
+    "command": "node scripts/verify-relocated.mjs",
+    "success": true,
+    "checks": [
+      "copied original distribution and pinned Node",
+      "runtime cwd outside engine",
+      "owner pairing and Bot creation",
+      "real native Agent file/tool round trip",
+      "restart persistence"
+    ]
+  },
+  "test_source_scope": "bots, orchestration, native-chat, runtime agent-session, Bot RPC, Agent-conversation RPC; excludes performance tests; maxWorkers=2",
+  "private_evidence": "Full host logs, pairing credentials, native transcripts and test profiles remain in ignored .local; no credentials committed.",
+  "limits": [
+    "External providers beyond Codex/Pi not live-qualified",
+    "Remote/federated/team peers and real SaaS connectors not live-qualified",
+    "Scheduled/autonomous/background tidy/learning model calls not live-qualified",
+    "Speech backend downloads and desktop-only integrations not live-qualified",
+    "Linux/Windows not executed",
+    "No throughput/token/cache/memory benchmark",
+    "In-flight provider interruption is not claimed seamless; settled task/report state is separately verified"
+  ],
+  "donor_status_after": "clean",
+  "gate_execution": "Required commands executed individually on the integration source state; live account tests are separate from unattended CI.",
+  "project_check": {
+    "command": "npm run check",
+    "result": "PASS",
+    "leaf_tests": 3
+  },
+  "review": {
+    "imported_index_byte_identity": "all 33247 imported files match raw staged Git blob bytes; zero content-changing filters",
+    "copied_production_implementations": "unchanged",
+    "new_glue_review": "build/setup/test/native runtime and public-transport harness reviewed; continuation assertion tightened to actual response rather than aggregate history",
+    "new_glue_whitespace": "git diff --cached --check excluding unchanged donor content passed",
+    "research_reference_integrity": "npm run check:research passed"
+  }
+}

@@ -1,22 +1,14 @@
-# Extraction plan
-Official English version · V0.1.0
+# Complete vertical-slice implementation scope
+Official English version · V0.2.0
 
-## 1. P0 — Foundation
+## 1. Approved scope
 
-Create local Git, bilingual protocol/research index/feature map, provenance checks and the two unchanged tested concurrency leaves. Acceptance: `npm run check`, retained MIT notice, source hashes and clean local-main delivery. This phase does not start a native Agent.
+The approved [plan](https://chatgpt.com/space/page_e7fc129d673881918f0f1b5069996d78) replaces V0.1.0's lightweight/deferred roadmap. Preserve complete Bot behavior on original infrastructure; retain Electron components where required, and use existing Agent logins only with isolated fresh test profiles/sessions. No redesign, new features, source-donor edits, remote publication, benchmarks or optimization.
 
-## 2. P1 — Native execution feasibility
+## 2. Extraction method
 
-Use the existing C05/C20 and harness appendix first. Identify the smallest Codex/Pi adapter boundary, mandatory host ports, protocol/capability assumptions and unavoidable dependencies. Only then inspect the specific source gap or extraction boundary. Gate: reproducible acquire/submit/observe/cancel/resume fixtures and isolated real-runtime execution when separately in scope. Record the cost of extraction versus retaining an ORCA base before deciding.
+Bottom-up: trace Bot/orchestration/native-session domains and their transitive imports; keep original lockfiles, workspace packages, process entries, native assets, resources, stores, permissions and adapters. Local top-down reduction: select the original independent orcad boot surface instead of the original desktop application shell; retain imported renderer/preload/mobile pieces required by runtime/build/typechecking. Keep conservative host registration rather than deleting capabilities to shrink the result.
 
-## 3. P2 — Work and durable delivery
+## 3. Acceptance and stop
 
-Define canonical Bot/Session/Task/Attempt/Message/Receipt IDs and one transaction owner. Preserve claim, old-attempt rejection, result/receipt atomicity, unknown submission, cancellation intent and post-commit publication. Gate: duplicate report, lost ACK, restart, persistence failure and stop/start race fixtures. A model's final answer is not task acceptance.
-
-## 4. P3 — Context and higher policies
-
-Add versioned persona/memory/skill sources, current/held/recorded semantics and compaction/resume reconciliation. Keep provider history native. Then select narrowly scoped identity, skill-package sync and permission policies. Gate: repeated update, failed delivery, compaction generation, conflicting file revisions and effective authorization fixtures.
-
-## 5. P4 — Optional expansion
-
-Evaluate typed peer delegation, team/operation models, learning, observation, remote peers and product UI only after the core works. Separate optional model-call budgets and review modes. No current schedule or person-day estimate is committed; the first runtime feasibility result determines the next concrete implementation boundary.
+Required: provenance/closure gate, original build, Node/CLI typechecks, relevant original behavior tests, actual standalone terminal/RPC, real Bot/native tools/context and restart, real delegation/report/wake and Group results, relocated runtime execution. Document skipped tests and unsupported external prerequisites. Stop at this baseline. Further dependency reduction, UI redesign, performance work and feature work require a later task.

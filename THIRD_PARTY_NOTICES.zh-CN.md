@@ -1,6 +1,10 @@
 # 第三方声明
-中文审核版 · V0.1.0 · 对应英文正式版
+中文审核版 · V0.2.0
 
-[来源记录](research/provenance.json) 列出的 `src/concurrency/` 两文件是未改动 ORCA 源码，固定提交 `2449fc8b384324884618e0e44ce8f85995a8d721`，copyright (c) 2026 Lovecast Inc. 完整 MIT 原声明保存在 [ORCA-MIT.txt](licenses/ORCA-MIT.txt)，复制或实质使用时保留。`index.ts`、样例及项目文档是本地材料，不标成上游代码。
+## 1. Orca 源码
 
-没有导入 ALMA 或 OpenBot 源码。尚未选择全项目分发许可，package 保持 private／UNLICENSED；以后导入前核对声明及真实依赖边界。
+来源为 Orca 1.4.214，提交 `2449fc8b384324884618e0e44ce8f85995a8d721`，版权 2026 Lovecast Inc.。原 MIT 许可保留于 [licenses/ORCA-MIT.txt](licenses/ORCA-MIT.txt)和 [engine/LICENSE](engine/LICENSE)。[来源清单](research/extraction/imported-files.json)记录全部导入文件路径、哈希和修改；早期两个并发叶模块继续登记于 [research/provenance.json](research/provenance.json)。
+
+## 2. 依赖与项目自有文件
+
+保留原冻结依赖图、工作区包、内嵌终端源码、原生代码及其声明。根 MIT 声明不能代替第三方包/资源自身许可；再分发前需查阅原 LICENSE/NOTICE 及锁依赖图。项目自有文件尚未选定分发许可（`UNLICENSED`）。现有 Agent 可执行程序及账号是外部前提，其凭据和程序未复制进 Git。不包含 ALMA/OpenBot 代码。

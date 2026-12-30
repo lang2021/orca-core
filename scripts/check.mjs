@@ -16,7 +16,7 @@ const pkg = await json('package.json');
 assert.equal(pkg.version, (await read('VERSION')).trim());
 assert.equal(pkg.private, true);
 assert.equal(pkg.type, 'module');
-assert.equal(provenance.files.length, 2, 'Bootstrap has exactly two imported leaves');
+assert.equal(provenance.files.length, 2, 'Preserve the original concurrency leaves');
 assert.match(provenance.donor_commit, /^[0-9a-f]{40}$/);
 for (const file of provenance.files) {
   assert.equal(file.donor_commit, provenance.donor_commit);
@@ -27,6 +27,23 @@ for (const file of provenance.files) {
 }
 const notice = await read('licenses/ORCA-MIT.txt');
 assert(notice.includes('MIT License') && notice.includes('2026 Lovecast Inc.'));
+const imported = await json(provenance.engine_manifest);
+assert.equal(imported.donor_commit, provenance.donor_commit);
+assert(imported.files.length > 30000, 'Original host/build closure unexpectedly shrank');
+const importedPaths = new Set();
+for (const file of imported.files) {
+  assert(file.path.startsWith('engine/') && !file.path.includes('/../'));
+  assert(!importedPaths.has(file.path)); importedPaths.add(file.path);
+  assert.equal(await hash(join(root, file.path)), file.sha256, `Extracted file drift: ${file.path}`);
+  if (file.modification === 'unchanged') assert.equal(file.sha256, file.donor_sha256);
+  else assert.equal(file.path, 'engine/config/scripts/test-runtime/sqlite-admission/vitest-node-runtime-files.mjs');
+}
+const closure = await json('research/extraction/source-closure.json');
+assert.deepEqual(closure.unresolved, []);
+for (const path of Object.keys(closure.files)) assert(importedPaths.has(`engine/${path}`), `Untracked closure member: ${path}`);
+const runtime = await json('research/extraction/runtime-closure.json');
+assert.equal(Object.keys(runtime.child_entries).length, 33);
+for (const site of runtime.dynamic_sites) assert(site.classification && site.classification !== 'UNCLASSIFIED');
 
 // This intentionally narrow bootstrap barrier is not a compiler or whole-program graph.
 const allowed = new Set(provenance.files.map(file => file.path.split('/').at(-1)).concat('index.ts'));
@@ -39,8 +56,8 @@ for (const name of await readdir(join(root, 'src/concurrency'))) {
 }
 
 const features = await json('research/capabilities.json');
-assert.deepEqual(features.map(f => f.id), Array.from({length: 8}, (_, i) => `C0${i + 1}`));
-assert.equal(features.filter(f => f.status === 'verified-leaf').length, 2);
+assert(features.length >= 20);
+assert.equal(new Set(features.map(f => f.id)).size, features.length);
 for (const feature of features) {
   assert(feature.name && feature.name_zh && feature.verification && feature.verification_zh);
   if (feature.entry !== 'none') assert(await exists(join(root, feature.entry)));
@@ -81,4 +98,4 @@ if (process.argv.includes('--research')) {
     }
   }
 }
-console.log(JSON.stringify({status: 'PASS', scope: 'bootstrap provenance, leaf boundary, bilingual structure and links; no type check or native runtime acceptance', importedFiles: provenance.files.length, documentPairs: pairs, researchHashesChecked: process.argv.includes('--research') ? 10 : 0}));
+console.log(JSON.stringify({status: 'PASS', scope: 'extraction provenance, source closure membership, leaf boundary, bilingual structure and links; build/runtime checks are separate', importedFiles: imported.files.length + provenance.files.length, documentPairs: pairs, researchHashesChecked: process.argv.includes('--research') ? 10 : 0}));

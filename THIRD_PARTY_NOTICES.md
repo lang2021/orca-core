@@ -1,6 +1,10 @@
 # Third-party notices
-Official English version · V0.1.0
+Official English version · V0.2.0
 
-The two files under `src/concurrency/` named in [provenance](research/provenance.json) are unchanged ORCA sources at commit `2449fc8b384324884618e0e44ce8f85995a8d721`, copyright (c) 2026 Lovecast Inc. Their full original MIT notice is retained in [ORCA-MIT.txt](licenses/ORCA-MIT.txt). Keep that notice with copies or substantial portions. `index.ts`, fixtures and project documents are local material, not represented as upstream code.
+## 1. Orca source
 
-No ALMA or OpenBot source is included. No project-wide distribution license has been selected; package metadata remains private/UNLICENSED. Audit notices and the actual dependency boundary before future imports.
+Imported from Orca 1.4.214, commit `2449fc8b384324884618e0e44ce8f85995a8d721`. Copyright 2026 Lovecast Inc. The upstream MIT license is retained in [licenses/ORCA-MIT.txt](licenses/ORCA-MIT.txt) and [engine/LICENSE](engine/LICENSE). All imported file origins/hashes/modifications are in [the provenance manifest](research/extraction/imported-files.json). The earlier two concurrency leaves remain covered by [research/provenance.json](research/provenance.json).
+
+## 2. Dependencies and project-authored files
+
+The original frozen dependency graphs, workspace packages, vendored terminal sources, native code and their bundled notices remain retained. A root MIT notice does not replace licenses on third-party packages/assets. Consult their original LICENSE/NOTICE files and the original lock graphs before redistribution. No new distribution license is selected for project-authored files (`UNLICENSED`). Existing Agent executables/accounts are external prerequisites; their credentials and binaries are not copied into Git. ALMA and OpenBot code are not included.
